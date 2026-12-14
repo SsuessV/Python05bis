@@ -1,33 +1,35 @@
 import importlib
 
-print("REAGENT STATUS: Loading reagents...")
-print("Checking dependencies:")
+print("\nREAGENT STATUS: Loading reagents...")
+print("\nChecking dependencies:")
 
-packages = {
+module_descriptions = {
     "pandas": "Data manipulation ready",
     "numpy": "Numerical computation ready",
 }
 
 missing = False
 
-for module_name in ("pandas", "numpy"):
+module_names = ("pandas", "numpy")
+
+for module_name, description in module_descriptions.items():
     try:
         package = importlib.import_module(module_name)
-        print(f"[OK] '{module_name}' ({package._version_}) - {package[module_name]}")
+        print(f"[OK] {module_name} ({package.__version__}) - {description}")
+
     except ImportError:
         print(f"[MISSING] {module_name}")
         missing = True
 
 if missing:
-    print("\nSome reagents are missing. From the repository's root folder, install with pip:")
+    print(f"\n'{module_names[0]}', '{module_names[1]}' are missing.\n\nTo install using pip, run this from the repository's root folder: ")
     print(" python -m pip install -r ex0/requirements.txt")
-    print("For Poetry, go into ex0 and run:")
+    print("\n\nTo install using Poetry, go into the ex0 dir and run:")
     print(" poetry install")
-    print(" poetry run python loading.py")
 
-print("\npip vs Poetry:")
-print("requirements.txt lists packages for pip to resolve during installation.")
-print("pyproject.toml declares Poetry dependencies; poetry.lock records resolved versions.")
-
-if not missing:
+else:
+    print("\npip vs Poetry:")
+    print(" requirements.txt declares what to install; pip resolves it at install time.")
+    print(" pyproject.toml declares the same constraints, and Poetry pins the resolved")
+    print(" versions in poetry.lock so every install is identical.")
     print("\nAll reagents present and accounted for.")
