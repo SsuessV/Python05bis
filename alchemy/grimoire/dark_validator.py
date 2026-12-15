@@ -8,6 +8,6 @@ def dark_validate_ingredients(ingredients: str) -> str:
     for ingredient in allowed:
 
         if ingredient in ingredients.lower():
-            return(f"{ingredients} - VALID")
+            return (f"{ingredients} - VALID")
 
-    return(f"{ingredients} - INVALID")
+    return (f"{ingredients} - INVALID")
