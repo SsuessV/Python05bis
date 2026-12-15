@@ -8,9 +8,9 @@ module_descriptions = {
     "numpy": "Numerical computation ready",
 }
 
-missing = False
-
 module_names = ("pandas", "numpy")
+
+missing = False
 
 for module_name, description in module_descriptions.items():
     try:
@@ -25,7 +25,7 @@ if missing:
     print(f"\n'{module_names[0]}', '{module_names[1]}' are missing."
           f"\n\nTo install using pip, "
           "run this from the repository's root folder: ")
-    print(" python -m pip install -r ex0/requirements.txt")
+    print(" python3 -m pip install -r ex0/requirements.txt")
     print("\n\nTo install using Poetry, go into the ex0 dir and run:")
     print(" poetry install")
 
