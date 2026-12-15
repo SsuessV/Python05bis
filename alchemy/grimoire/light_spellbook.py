@@ -7,7 +7,7 @@ def light_spell_record(spell_name: str, ingredients: str) -> str:
 
     verdict = validate_ingredients(ingredients)
 
-    if verdict.endswith("VALID"):
+    if verdict.endswith("- VALID"):
         return (f"Spell recorded: {spell_name} ({verdict})")
     else:
         return (f"Spell rejected: {spell_name} ({verdict})")

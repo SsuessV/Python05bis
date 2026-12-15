@@ -1,8 +1,8 @@
-from elements import create_fire
+import elements
 
 
 def main() -> str:
-    return create_fire()
+    return elements.create_fire()
 
 
 if __name__ == "__main__":
