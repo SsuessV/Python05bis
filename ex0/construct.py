@@ -9,7 +9,7 @@ def main() -> None:
         print()
         print(f"Current Python: {sys.executable}")
         print(f"Virtual Environment: {os.path.basename(sys.prefix)}")
-        print(f"Environment Path: {sys. prefix}")
+        print(f"Environment Path: {sys.prefix}")
         print()
         print("SUCCESS: You are working in an isolated environment!")
         print("Safe to install reagents without affecting\nthe global system.")
