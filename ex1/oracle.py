@@ -27,7 +27,7 @@ def main() -> None:
         print("Database: Not configured")
 
     if api:
-        print(f"API Access: Configured")
+        print("API Access: Configured")
     else:
         print("API Access: Not configured")
 
