@@ -6,7 +6,7 @@ load_dotenv()
 mode = os.getenv("MATRIX_MODE", "development")
 url = os.getenv("DATABASE_URL")
 api = os.getenv("API_KEY")
-log_lvl = os.getenv("LOG_LEVEL")
+log_lvl = os.getenv("LOG_LEVEL", "INFO")
 zion_pt = os.getenv("ZION_ENDPOINT")
 
 
@@ -15,13 +15,19 @@ def main() -> None:
     print("\nConfiguration loaded:")
 
     print(f"Mode: {mode}")
+
+    if mode == "production":
+        print("Environment: Production systems active")
+    else:
+        print("Environment: Development systems active")
+
     if url:
         print(f"Database: {url}")
     else:
         print("Database: Not configured")
 
     if api:
-        print(f"API Access: {api}")
+        print(f"API Access: Configured")
     else:
         print("API Access: Not configured")
 
