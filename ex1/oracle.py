@@ -18,11 +18,13 @@ def main() -> None:
 
     if mode == "production":
         print("Environment: Production systems active")
-    else:
+    elif mode == "development":
         print("Environment: Development systems active")
+    else:
+        print("Environment: Unknown mode")
 
     if url:
-        print(f"Database: {url}")
+        print("Database: Configured")
     else:
         print("Database: Not configured")
 
